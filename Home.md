@@ -2,7 +2,8 @@ This wiki is a manual for the computing resources of [Skoltech Computer Vision G
 
 ### For users
 
-* Overview
+* [Overview](Overview)
+* [Getting access and help](Getting-access-and-help)
 
 ### For admins
 
