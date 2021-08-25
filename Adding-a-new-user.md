@@ -3,7 +3,7 @@
 The username must allow to easily identify the full name. Normally, we use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
 
 Log in to `hpc-2` and:
-1. Add account to hpc-2 with `sudo adduser j.smith`.
+1. Add account to hpc-2 with `sudo adduser j.smith` (and not `useradd` please).
 2. Set some password with `sudo passwd j.smith`, communicate it to John and tell them to change it.
 3. **Important**: UIDs must match across nodes. So get the UID with `id -u j.smith` and remember it.
 
