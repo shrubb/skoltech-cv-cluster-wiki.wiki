@@ -21,7 +21,7 @@ How we did it in August 2021:
 * Create user accounts:
   * Edit `/etc/adduser.conf` to have `DSHELL=/bin/bash` and **`DHOME=/nfs/hpc-2`**.
   * Check the home folder on the root node (/nfs/hpc-2/ssd) to get a list of users (including yourself) with UIDs.
-  * Create accounts with `sudo adduser --uid <UID> j.smith`, set passwords *(more info: ["Adding a new user"](Adding-a-new-user))*.
+  * Create accounts with `sudo adduser --uid <UID> <username>`, set passwords *(more info: ["Adding a new user"](Adding-a-new-user))*.
   * Spread the news about the new node and tell users to change their passwords on it.
 * If the node has useful disk space to share over NFS (normally it won't), do share it:
   * Allocate this space a separate directory, create user dirs there
