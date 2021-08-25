@@ -9,4 +9,4 @@ Log in to `hpc-2` and:
 
 Then on every other node repeat steps 1 (but with UID: `sudo adduser --uid <UID from step 3> j.smith`) and 2.
 
-[*Back to Index*](https://github.com/shrubb/skoltech-cv-cluster-wiki/wiki/)
+[*Back to Index*](..)
