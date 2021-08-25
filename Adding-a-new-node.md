@@ -13,7 +13,14 @@ How we did it in August 2021:
   * Follow the instructions there, but at the last step install `cuda-11-2`. This will also install latest NVIDIA drivers.
   * Edit `/etc/environment` and prepend `PATH` with `/usr/local/cuda-11.2/bin:` *(more info: "Post-installation Actions" [here](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html))*.
   * Remember that CUDA is nothing more than another library. In fact, there's really no need for a system-wide CUDA, any user should be able to install any CUDA for themselves without sudo.
+* (TODO) Assign DNS name
+* If the node has useful disk space to share over NFS (normally not the case):
+  * Allocate this space a separate directory (e.g. `/hdd`), or better a separate partition
+  * Create user dirs there with proper ownership
+  * Add a line like this to `/etc/exports`: `/hdd hpc-2.skoltech.ru(rw,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw, ...` (e.g. copy it from `hpc-2.skoltech.ru:/etc/exports`).
+  * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.ru/wiki/nfs) - Russian)
 * Set up NFS *(more info [here](https://help.ubuntu.com/community/Autofs))*:
+  * On every node, check if `/etc/exports` has lines that describe sharing with our nodes. Add ` ws-07.skoltech.ru(rw,nohide,insecure,no_subtree_check,async)` (or whatever is the DNS name or IP of the new node) to the end of each such line.
   * Add the line `/-      /etc/auto.nfs` to `/etc/auto.master`.
   * Copy `/etc/auto.nfs` from some other node.
   * `sudo service autofs reload`
@@ -23,8 +30,6 @@ How we did it in August 2021:
   * Check the home folder on the root node (/nfs/hpc-2/ssd) to get a list of users (including yourself) with UIDs.
   * Create accounts with `sudo adduser --uid <UID> <username>`, set passwords *(more info: ["Adding a new user"](Adding-a-new-user))*.
   * Spread the news about the new node and tell users to change their passwords on it.
-* If the node has useful disk space to share over NFS (normally it won't), do share it:
-  * Allocate this space a separate directory, create user dirs there
 * ... (TODO)
 * 
 
