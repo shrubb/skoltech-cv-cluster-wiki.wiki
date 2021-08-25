@@ -15,8 +15,8 @@ How we did it in August 2021:
   * Remember that CUDA is nothing more than another library. In fact, there's really no need for a system-wide CUDA, any user should be able to install any CUDA for themselves without sudo.
 * (TODO) Assign DNS name
 * If the node has useful disk space to share over NFS (normally not the case):
-  * Allocate this space a separate directory (e.g. `/hdd`), or better a separate partition
-  * Create user dirs there with proper ownership
+  * Allocate this space a separate directory (e.g. `/hdd`), or better a separate partition.
+  * Create user dirs there with proper ownership.
   * Add a line like this to `/etc/exports`: `/hdd hpc-2.skoltech.ru(rw,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw, ...` (e.g. copy it from `hpc-2.skoltech.ru:/etc/exports`).
   * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.ru/wiki/nfs) - Russian)
 * Set up NFS *(more info [here](https://help.ubuntu.com/community/Autofs))*:
