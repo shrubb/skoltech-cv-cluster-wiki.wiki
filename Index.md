@@ -1,3 +1,0 @@
-This wiki is a manual for the computing resources of [Skoltech Computer Vision Group](http://sites.skoltech.ru/compvision/).
-
-[Old manual from 2015](https://docs.google.com/document/d/1VkaMI4JHb_nKzW3ysJ8HNKz1kRttbmoPppZEJl9Lh9U/edit#) (in Russian)
