@@ -8,4 +8,4 @@ This wiki is a manual for the computing resources of [Skoltech Computer Vision G
 
 * [Adding a new user](Adding-a-new-user)
 * [Adding a new node](Adding-a-new-node)
-* [Old manual from 2015](https://docs.google.com/document/d/1VkaMI4JHb_nKzW3ysJ8HNKz1kRttbmoPppZEJl9Lh9U/edit#) (in Russian)
+* Just in case, [old manual from 2015](https://docs.google.com/document/d/1VkaMI4JHb_nKzW3ysJ8HNKz1kRttbmoPppZEJl9Lh9U/edit#) (in Russian)
