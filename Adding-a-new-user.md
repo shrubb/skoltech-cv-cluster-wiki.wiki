@@ -1,4 +1,4 @@
-[*Back to Index*](https://github.com/shrubb/skoltech-cv-cluster-wiki/wiki/)
+[*Back to Index*](..)
 
 The username must allow to easily identify the full name. Normally, we use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
 
