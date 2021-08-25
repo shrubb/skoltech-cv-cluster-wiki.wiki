@@ -12,7 +12,7 @@ How we did it in August 2021:
   * Select "deb (network)" [here](https://developer.nvidia.com/cuda-downloads).
   * Follow the instructions there, but at the last step install `cuda-11-2`. This will also install latest NVIDIA drivers.
   * Edit `/etc/environment` and prepend `PATH` with `/usr/local/cuda-11.2/bin:` *(more info: "Post-installation Actions" [here](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html))*.
-  * Remember that CUDA is just another library. There's really no need for a system-wide CUDA, any user should be able to install any CUDA for themselves without sudo.
+  * Remember that CUDA is nothing more than another library. In fact, there's really no need for a system-wide CUDA, any user should be able to install any CUDA for themselves without sudo.
 * Set up NFS *(more info [here](https://help.ubuntu.com/community/Autofs))*:
   * Add the line `/-      /etc/auto.nfs` to `/etc/auto.master`.
   * Copy `/etc/auto.nfs` from some other node.
