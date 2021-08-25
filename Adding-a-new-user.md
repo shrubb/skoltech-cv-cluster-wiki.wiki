@@ -1,6 +1,6 @@
 [*Back to Index*](https://github.com/shrubb/skoltech-cv-cluster-wiki/wiki/)
 
-The username must allow identifying the full name. Normally, we use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
+The username must allow to easily identify the full name. Normally, we use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
 
 Log in to `hpc-2` and:
 1. Add account to hpc-2 with `sudo adduser j.smith`.
