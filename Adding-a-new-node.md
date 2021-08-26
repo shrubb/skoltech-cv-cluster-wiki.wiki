@@ -30,7 +30,7 @@ How we did it in August 2021:
   * Check the home folder on the root node (/nfs/hpc-2/ssd) to get a list of users (including yourself) with UIDs.
   * Create accounts with `sudo adduser --uid <UID> <username>`, set passwords *(more info: ["Adding a new user"](Adding-a-new-user))*.
   * Spread the news about the new node and tell users to change their passwords on it.
-* ... (TODO)
-* 
+* Set up SLURM:
+  * TODO
 
 [*Back to Index*](.)
