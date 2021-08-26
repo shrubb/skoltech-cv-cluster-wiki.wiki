@@ -26,7 +26,7 @@ How we did it in August 2021:
   * `sudo service autofs reload`
   * Check if it worked: `ls /nfs/hpc-2/ssd`.
 * Create user accounts:
-  * Edit `/etc/adduser.conf` to have `DSHELL=/bin/bash` and **`DHOME=/nfs/hpc-2`**.
+  * Edit `/etc/adduser.conf` to have `DSHELL=/bin/bash` and **`DHOME=/nfs/hpc-2/ssd`**.
   * Check the home folder on the root node (/nfs/hpc-2/ssd) to get a list of users (including yourself) with UIDs.
   * Create accounts with `sudo adduser --uid <UID> <username>`, set passwords *(more info: ["Adding a new user"](Adding-a-new-user))*.
   * Spread the news about the new node and tell users to change their passwords on it.
