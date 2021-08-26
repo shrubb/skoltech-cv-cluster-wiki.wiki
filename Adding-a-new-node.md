@@ -30,7 +30,7 @@ How we did it in August 2021:
   * On the new node, run `ls -l /nfs/hpc-2/ssd` to get a list of users (including yourself) with UIDs.
   * Create accounts with `sudo adduser --disabled-password --gecos "John Smith" --uid [UID] [username]` *(more info: ["Adding a new user"](Adding-a-new-user))*.
   * Add every admin (`grep -Po '^sudo.+:\K.*$' /etc/group` on hpc-2) to superusers on the new node (e.g. `sudo usermod -a -G sudo [username]`).
-  * Log in with your usual username. **Set password.** Check that sudo works.
+  * Log in with your usual username. **Set a password.** Check that sudo works.
   * Delete the temporary admin account (see above). Delete its home dir.
 * Set up SLURM:
   * TODO
