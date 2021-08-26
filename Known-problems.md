@@ -1,0 +1,1 @@
+* 4 TB `/hdd` on hpc-3 won't share over NFS. Hangs on access. But it worked before we reinstalled Linux on hpc-2 and hpc-3.
