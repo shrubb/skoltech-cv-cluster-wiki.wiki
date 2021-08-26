@@ -1,4 +1,4 @@
-This wiki is a manual for the computing resources of [Skoltech Computer Vision Group](http://sites.skoltech.ru/compvision/).
+This wiki is a manual for the computing resources (aka cluster) of [Skoltech Computer Vision Group](http://sites.skoltech.ru/compvision/).
 
 ### For users
 
