@@ -27,7 +27,7 @@ How we did it in August 2021:
   * Check if it worked: `ls /nfs/hpc-2/ssd`.
 * Create user accounts:
   * Edit `/etc/adduser.conf` to have `DSHELL=/bin/bash` and **`DHOME=/nfs/hpc-2/ssd`**.
-  * On the new node, run `ls -l /nfs/hpc-2/ssd` to get a list of users (including yourself) with UIDs.
+  * On the new node, run `ls -l /nfs/hpc-2/ssd` to get a list of users (including yourself) with UIDs. Or something else, say `lastlog -t 1500`.
   * Create accounts with `sudo adduser --disabled-password --gecos "" --uid [UID] [username]` *(more info: ["Adding a new user"](Adding-a-new-user))*.
   * Add every admin (`grep -Po '^sudo.+:\K.*$' /etc/group` on hpc-2) to superusers on the new node (e.g. `sudo usermod -a -G sudo [username]`).
   * Log in with your usual username. **Set a password.** Check that sudo works.
