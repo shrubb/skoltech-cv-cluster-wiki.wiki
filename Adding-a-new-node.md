@@ -17,7 +17,7 @@ How we did it in August 2021:
 * If the node has useful disk space to share over NFS (normally not the case):
   * Allocate this space a separate directory (e.g. `/hdd`), or better a separate partition.
   * Create user dirs there with proper ownership.
-  * Add a line like this to `/etc/exports`: `/hdd hpc-2.skoltech.ru(rw,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw, ...` (you can copy it from `hpc-2.skoltech.ru:/etc/exports`).
+  * Add a line like this to `/etc/exports`: `/hdd hpc-2.skoltech.ru(rw,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw, ...` (you can copy it from e.g. `hpc-2.skoltech.ru:/etc/exports`).
   * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.ru/wiki/nfs) - Russian)
 * Set up NFS *(more info [here](https://help.ubuntu.com/community/Autofs))*:
   * On every node, check if `/etc/exports` has lines that describe sharing with our nodes. Add ` ws-07.skoltech.ru(rw,nohide,insecure,no_subtree_check,async)` (or whatever is the DNS name or IP of the new node) to the end of each such line.
