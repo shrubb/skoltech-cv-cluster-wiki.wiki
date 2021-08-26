@@ -1,6 +1,6 @@
 [*Back to Index*](.)
 
-1. Ask the user to send you their public key (for example, `id_ed25519.pub` or `id_rsa.pub` or a piece of text similar to `ssh-rsa AAAAB3NzaC1yc2EA...`). The concept of keys is explained e.g. [here](http://blakesmith.me/2010/02/08/understanding-public-key-private-key-concepts.html).
+1. Ask the user to send you their public key (for example, `id_ed25519.pub` or `id_rsa.pub` or a piece of text similar to `ssh-rsa AAAAB3NzaC1yc2EA...`). The concept of keys is explained e.g. [here](http://blakesmith.me/2010/02/08/understanding-public-key-private-key-concepts.html), the manual for the user is [here](https://docs.rightscale.com/faq/How_Do_I_Generate_My_Own_SSH_Key_Pair.html).
 > By default, users won't be able to log in with passwords, only with key files.
 
 2. Log in to `hpc-2`.
