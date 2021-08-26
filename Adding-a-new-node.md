@@ -37,7 +37,7 @@ How we did it in August 2021:
   * Add every admin (`grep -Po '^sudo.+:\K.*$' /etc/group` on hpc-2) to superusers on the new node (e.g. `sudo usermod -a -G sudo [username]`).
   * Log in with your usual username. **Set a password.** Check that sudo works.
   * Delete the temporary admin account (see above). Delete its home dir.
-* Set up SLURM:
+* Set up SLURM (more info [here](https://slurm.schedmd.com/quickstart_admin.html)):
   * TODO
 
 [*Back to Index*](.)
