@@ -7,7 +7,9 @@
 
 > Please avoid `useradd`.
 
-4. Copy their public key to `/nfs/hpc-2/ssd/j.smith/.ssh/authorized_keys`.  (more info [here](https://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/)).
+4. Copy their public key to `/nfs/hpc-2/ssd/j.smith/.ssh/authorized_keys` (more info [here](https://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/)).
+> By default, users won't be able to log in with passwords, only with key files.
+
 5. **Important**: UIDs must match across nodes. So get the UID with `id -u j.smith` and remember it.
 
 Then on every other node repeat step 3 but with UID flag (`--uid <UID from step 3>`). For example, you can use ssh in a bash for loop.
