@@ -20,7 +20,7 @@ How we did it in August 2021:
   * Add a line like this to `/etc/exports`: `/hdd hpc-2.skoltech.ru(rw,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw, ...` (you can copy it from e.g. `hpc-2.skoltech.ru:/etc/exports`).
   * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.ru/wiki/nfs) - Russian)
 * Set up NFS client *(more info [here](https://help.ubuntu.com/community/Autofs))*:
-  * On every node, check if `/etc/exports` has lines that describe sharing with our nodes. Add ` ws-07.skoltech.ru(rw,nohide,insecure,no_subtree_check,async)` (or whatever is the DNS name or IP of the new node) to the end of each such line.
+  * On every node: if `/etc/exports` has lines that describe sharing with our nodes, add ` ws-07.skoltech.ru(rw,nohide,insecure,no_subtree_check,async)` (or whatever is the DNS name or IP of the new node) to the end of each such line.
   * Add the line `/-      /etc/auto.nfs` to `/etc/auto.master`.
   * Copy `/etc/auto.nfs` from some other node.
   * `sudo service autofs reload`
