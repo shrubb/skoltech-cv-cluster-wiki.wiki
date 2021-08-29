@@ -15,9 +15,18 @@ How we did it in August 2021:
   * Remember that CUDA is nothing more than another library. In fact, there's really no need for a system-wide CUDA, any user can install any CUDA for themselves without sudo provided that it supports the current system-wide NVIDIA driver.
 * (TODO) Assign DNS name
 * If the node has useful disk space to share over NFS (normally not the case), set up NFS server:
-  * Allocate this space a separate directory (e.g. `/hdd`), or better a separate partition. Make it auto-mount there on system startup.
-  * Create user dirs there with proper ownership.
-  * Add a line like this to `/etc/exports`: `/hdd hpc-2.skoltech.ru(rw,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw, ...` (you can copy it from e.g. `hpc-2.skoltech.ru:/etc/exports`).
+  * Add `NEED_IDMAPD=yes` to `/etc/default/nfs-common`.
+  * If possible, allocate this space a separate partition. Make it auto-mount on startup.
+  * `sudo mkdir /nfs-exports`. Our shared volumes/folders will be accessible from here.
+  * Let them bind there at startup. Add lines like `/path/to/hdd /nfs-exports/hdd none rbind 0 0` to `/etc/fstab`.
+  * Let Linux reload `/etc/fstab`:
+```
+sudo systemctl daemon-reload
+sudo systemctl restart local-fs.target
+```
+  * Create user dirs in every such folder (`/nfs-exports/hdd`, `/nfs-exports/ssd` etc.) with proper ownership.
+  * Add a line like this to `/etc/exports`: `/nfs-exports hpc-2.skoltech.ru(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw,fsid=0, ...` (you can copy it from e.g. `hpc-2.skoltech.ru:/etc/exports`).
+  * For each directory in `/nfs-exports`, add a similar line to the above file, but without `fsid=0` option and with its path (e.g. `/nfs-exports/hdd`) in place of `/nfs-exports`.
   * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.com/community/NFSv4Howto))
   * On every other node:
     * Suppose that the new node is ws-07.skoltech.ru.
