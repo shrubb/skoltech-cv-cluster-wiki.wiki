@@ -20,10 +20,10 @@ How we did it in August 2021:
   * `sudo mkdir /nfs-exports`. Our shared volumes/folders will be accessible from here.
   * Let them bind there at startup. Add lines like `/path/to/hdd /nfs-exports/hdd none rbind 0 0` to `/etc/fstab`.
   * Let Linux reload `/etc/fstab`:
-```
-sudo systemctl daemon-reload
-sudo systemctl restart local-fs.target
-```
+  ```
+  sudo systemctl daemon-reload
+  sudo systemctl restart local-fs.target
+  ```
   * Create user dirs in every such folder (`/nfs-exports/hdd`, `/nfs-exports/ssd` etc.) with proper ownership.
   * Add a line like this to `/etc/exports`: `/nfs-exports hpc-2.skoltech.ru(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw,fsid=0, ...` (you can copy it from e.g. `hpc-2.skoltech.ru:/etc/exports`).
   * For each directory in `/nfs-exports`, add a similar line to the above file, but without `fsid=0` option and with its path (e.g. `/nfs-exports/hdd`) in place of `/nfs-exports`.
