@@ -18,11 +18,11 @@ How we did it in August 2021:
   * Allocate this space a separate directory (e.g. `/hdd`), or better a separate partition. Make it auto-mount there on system startup.
   * Create user dirs there with proper ownership.
   * Add a line like this to `/etc/exports`: `/hdd hpc-2.skoltech.ru(rw,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw, ...` (you can copy it from e.g. `hpc-2.skoltech.ru:/etc/exports`).
-  * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.ru/wiki/nfs) - Russian)
+  * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.com/community/NFSv4Howto))
   * On every other node:
     * Suppose that the new node is ws-07.skoltech.ru.
     * Add a line like `/nfs/ws-07/hdd -fstype=nfs4 ws-07.skoltech.ru:/hdd` to `/etc/auto.nfs`.
-    * `sudo service autofs restart`
+    * `sudo service autofs reload`
     * Check if it worked: `ls /nfs/ws-07/hdd`.
 * Set up NFS client *(more info [here](https://help.ubuntu.com/community/Autofs))*:
   * On every node: if `/etc/exports` has lines that describe sharing with our nodes, add ` ws-07.skoltech.ru(rw,nohide,insecure,no_subtree_check,async)` (or whatever is the DNS name or IP of the new node) to the end of each such line.
