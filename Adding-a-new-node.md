@@ -11,7 +11,7 @@ How we did it in August 2021:
   * Follow the instructions there, but at the last step install `cuda-11-2`. This will also install latest NVIDIA drivers.
   * Edit `/etc/environment` and prepend `PATH` with `/usr/local/cuda-11.2/bin:` *(more info: "Post-installation Actions" [here](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html))*.
   * Remember that CUDA is nothing more than another library. In fact, there's really no need for a system-wide CUDA, any user can install any CUDA for themselves without sudo provided that it supports the current system-wide NVIDIA driver.
-* (TODO) Assign DNS name
+* (TODO) Assign DNS name, for example `ws-07.skoltech.ru`.
 * If the node has useful disk space to share over NFS (normally not the case), set up NFS server:
   * Add `NEED_IDMAPD=yes` to `/etc/default/nfs-common`.
   * If possible, allocate this space a separate partition. Make it auto-mount on startup.
@@ -22,7 +22,7 @@ How we did it in August 2021:
   sudo systemctl daemon-reload
   sudo systemctl restart local-fs.target
   ```
-  * Create user dirs in every such folder (`/nfs-exports/hdd`, `/nfs-exports/ssd` etc.) with proper ownership.
+  * Create user dirs in every such folder (`/nfs-exports/hdd`, `/nfs-exports/ssd` etc.) with proper ownership (more details [here](Adding-a-new-user)).
   * Add a line like this to `/etc/exports`: `/nfs-exports hpc-2.skoltech.ru(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw,fsid=0, ...` (you can copy it from e.g. `hpc-2.skoltech.ru:/etc/exports`).
   * For each directory in `/nfs-exports`, add a similar line to the above file, but without `fsid=0` option and with its path (e.g. `/nfs-exports/hdd`) in place of `/nfs-exports`.
   * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.com/community/NFSv4Howto))
