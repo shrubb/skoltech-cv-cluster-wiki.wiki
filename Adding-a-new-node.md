@@ -1,5 +1,3 @@
-[*Back to Index*](.)
-
 How we did it in August 2021:
 
 * Install Ubuntu 20.04:
@@ -48,5 +46,3 @@ How we did it in August 2021:
   * Delete the temporary admin account (see above). Delete its home dir.
 * Set up SLURM (more info [here](https://slurm.schedmd.com/quickstart_admin.html)):
   * TODO
-
-[*Back to Index*](.)
