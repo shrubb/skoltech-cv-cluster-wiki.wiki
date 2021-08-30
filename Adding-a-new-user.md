@@ -1,5 +1,3 @@
-[*Back to Index*](.)
-
 1. Ask the user to send you their public key (for example, `id_ed25519.pub` or `id_rsa.pub` or a piece of text similar to `ssh-rsa AAAAB3NzaC1yc2EA...`). The concept of keys is explained e.g. [here](http://blakesmith.me/2010/02/08/understanding-public-key-private-key-concepts.html), the manual for the user is [here](https://docs.rightscale.com/faq/How_Do_I_Generate_My_Own_SSH_Key_Pair.html).
 > By default, users won't be able to log in with passwords, only with key files.
 
@@ -19,7 +17,5 @@ sudo chmod 600 /nfs/hpc-2/ssd/j.smith/.ssh/authorized_keys
 ```
 
 7. **Important**: UIDs must match across nodes. So get the UID with `id -u j.smith` and remember it.
-
 8. On every other node repeat step 3 but with UID flag (`--uid [UID from step 7]`). For example, you can use ssh in a bash for loop.
-
-[*Back to Index*](.)
+9. Add the `j.smith` directory to every volume in `/nfs/*` with ownership `j.smith:users` and permissions `755`. In our system, using `sudo` via NFS is disallowed, so this should require logging in to a node that hosts the respective volume.
