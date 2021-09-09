@@ -1,5 +1,5 @@
 * SLURM isn't set up yet.
-* ws-* aren't set up yet.
+* ws-* aren't set up yet. And they have ancient Ubuntu 14.
 * Use hpc-4 when compiling (against system libraries)! It has an older OS (Ubuntu 16), and thus older libraries, older glibc etc.
 * hpc-2 probably has cooling issues. Loading just one GPU (#2) at ~200W brings it to 87C hot and the fan to 76%, other idling GPUs heat up to 65C. Loading GPU #2 and #3 gives 89C with fan at 86%.
 * Same for hpc-3:
