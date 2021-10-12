@@ -2,7 +2,7 @@ How we did it in August 2021:
 
 * Install Ubuntu 20.04:
   * Disable Secure Boot.
-  * On installing, choose "enable proprietary drivers".
+  * On installing, enable proprietary drivers by ticking "install third-party software for graphics ...".
   * On creating a new user, **don't use** your existing credentials! Instead, create a temporary account (e.g. `tmp.admin`) and delete it when done.
 * `sudo apt install gcc htop lm-sensors ssh nfs-kernel-server nfs-common autofs libopenblas0`.
 * Make sure the node can reboot autonomously, without actions from user/GUI. That is, after `sudo reboot` over ssh, you should be able to ssh into it again soon.
