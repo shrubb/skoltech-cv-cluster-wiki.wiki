@@ -9,7 +9,7 @@ How we did it in August 2021:
 * Make sure the node can reboot autonomously, without actions from user/GUI. That is, after `sudo reboot` over ssh, you should be able to ssh into it again soon.
 * Just in case, install CUDA 11.2 *(the version isn't essential, but it's good to have identical software across nodes)*:
   * Select "deb (network)" [here](https://developer.nvidia.com/cuda-downloads).
-  * Follow the instructions there, but at the last step install `cuda-11-2`. This will also install latest NVIDIA drivers.
+  * Follow the instructions there, but at the last step install `cuda-11-2`. This will also install latest NVIDIA drivers. In case of package conflicts, run `sudo apt purge "nvidia-*" "libnvidia-*"`.
   * Edit `/etc/environment` and prepend `PATH` with `/usr/local/cuda-11.2/bin:` *(more info: "Post-installation Actions" [here](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html))*.
   * Remember that CUDA is nothing more than another library. In fact, there's really no need for a system-wide CUDA, any user can install any CUDA for themselves without sudo provided that it supports the current system-wide NVIDIA driver.
 * (TODO) Assign DNS name, for example `ws-07.skoltech.ru`.
