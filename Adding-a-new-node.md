@@ -4,7 +4,7 @@ How we did it in August 2021:
   * Disable Secure Boot.
   * On installing, pick "minimal installation" and disable proprietary drivers by unticking "install third-party software for graphics ...".
   * Make sure to install in UEFI mode. (1) Ideally, the Live USB should have been created in a UEFI system; (2) you should boot from USB via UEFI, not Legacy (to verify: open the terminal, the directory `/sys/firmware/efi` must exist); (3) choose "Something else" to partition disks manually, click "new partition table"; then allocate first 300 MB for "logical"/"EFI system partition", last 32 GB (or whatever is the size of your RAM) for "swap partition", and the rest in the middle for "primary"/"ext4"/"mount point /".
-  * On creating a new user, **don't use** your existing credentials! Instead, create a temporary account (e.g. `tmp-admin`) and delete it when done.
+  * When asked for a username, **don't use** your name! Instead, create a temporary account (e.g. `tmp-admin`) and delete it when done.
 * Install vital packages:
   * `sudo apt update && sudo apt upgrade`
   * `sudo apt install gcc htop lm-sensors ssh nfs-kernel-server nfs-common autofs libopenblas0`.
