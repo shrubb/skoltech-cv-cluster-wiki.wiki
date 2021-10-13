@@ -5,8 +5,9 @@ How we did it in August 2021:
   * On installing, pick "minimal installation" and disable proprietary drivers by unticking "install third-party software for graphics ...".
   * Make sure to install in UEFI mode. (1) Ideally, the Live USB should have been created in a UEFI system; (2) you should boot from USB via UEFI, not Legacy (to verify: open the terminal, the directory `/sys/firmware/efi` must exist); (3) choose "Something else" to partition disks manually, click "new partition table"; then allocate first 300 MB for "logical"/"EFI system partition", last 32 GB (or whatever is the size of your RAM) for "swap partition", and the rest in the middle for "primary"/"ext4"/"mount point /".
   * On creating a new user, **don't use** your existing credentials! Instead, create a temporary account (e.g. `tmp-admin`) and delete it when done.
-* `sudo apt update && sudo apt upgrade`
-* `sudo apt install gcc htop lm-sensors ssh nfs-kernel-server nfs-common autofs libopenblas0`.
+* Install vital packages:
+  * `sudo apt update && sudo apt upgrade`
+  * `sudo apt install gcc htop lm-sensors ssh nfs-kernel-server nfs-common autofs libopenblas0`.
 * Make sure the node can reboot autonomously, without actions from user/GUI. That is, after `sudo reboot` over ssh, you should be able to ssh into it again soon.
 * Just in case, install CUDA 11.2 *(the version isn't essential, but it's good to have identical software across nodes)*:
   * Select "deb (network)" [here](https://developer.nvidia.com/cuda-downloads).
@@ -25,7 +26,10 @@ How we did it in August 2021:
   sudo systemctl restart local-fs.target
   ```
   * Create user dirs in every such folder (`/nfs-exports/hdd`, `/nfs-exports/ssd` etc.) with proper ownership (more details [here](Adding-a-new-user)).
-  * Add a line like this to `/etc/exports`: `/nfs-exports hpc-2.skoltech.ru(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw,fsid=0, ...` (you can copy it from e.g. `hpc-2.skoltech.ru:/etc/exports`).
+  * Add a line like this to `/etc/exports` (you can copy it from any other node's `/etc/exports`):
+  ```
+  /nfs-exports localhost(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-2.skoltech.ru(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw,fsid=0, ...
+  ```
   * For each directory in `/nfs-exports`, add a similar line to the above file, but without `fsid=0` option and with its path (e.g. `/nfs-exports/hdd`) in place of `/nfs-exports`.
   * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.com/community/NFSv4Howto))
   * On every other node:
