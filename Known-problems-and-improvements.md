@@ -10,3 +10,4 @@
 * There are old user accounts to delete.
 * *"The backup GPT table is corrupt, but the primary appears OK"* on ws-01's 300 GB HDD.
 * ws-02's 230 GB SSD is MBR-partitioned (*Disklabel type: dos*) instead of GPT.
+* There's a software RAID 1 on ws-04, possibly can be done via hardware.
