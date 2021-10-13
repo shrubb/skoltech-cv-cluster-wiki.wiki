@@ -30,7 +30,7 @@ How we did it in August 2021:
   * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.com/community/NFSv4Howto))
   * On every other node:
     * Suppose that the new node is ws-07.skoltech.ru.
-    * Add a line like `/nfs/ws-07/hdd -fstype=nfs4 ws-07.skoltech.ru:/hdd` to `/etc/auto.nfs`.
+    * Add a line like `/nfs/ws-07/hdd -fstype=nfs4 ws-07.skoltech.ru:/hdd` to `/etc/auto.nfs`. Here, in `ws-07.skoltech.ru:/hdd`, `/hdd` is the path on ws-07 relative to `/nfs-exports`.
     * `sudo service autofs reload`
     * Check if it worked: `ls /nfs/ws-07/hdd`.
 * Set up NFS client *(more info [here](https://help.ubuntu.com/community/Autofs))*:
