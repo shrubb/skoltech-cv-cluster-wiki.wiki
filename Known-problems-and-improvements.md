@@ -8,3 +8,5 @@
 * Docker isn't set up yet. Old containers are backed up at `/nfs/hpc-2/hdd/hpc2_ssd_temporary_backup/var/lib/docker/`.
 * Home directories that are now in `/nfs/hpc-2/ssd/` were backed up at `/nfs/hpc-2/hdd/hpc2_ssd_temporary_backup/home/`, and that backup should be removed mid-2022.
 * There are old user accounts to delete.
+* *"The backup GPT table is corrupt, but the primary appears OK"* on ws-01's 300 GB HDD.
+* ws-02's 230 GB SSD is MBR-partitioned (*Disklabel type: dos*) instead of GPT.
