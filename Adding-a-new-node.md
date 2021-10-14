@@ -26,7 +26,7 @@ How we did it in August 2021:
   sudo systemctl restart local-fs.target
   ```
   * Create user dirs in every such folder (`/nfs-exports/hdd`, `/nfs-exports/ssd` etc.) with proper ownership (more details [here](Adding-a-new-user)).
-  * Add a line like this to `/etc/exports` (you can copy it from any other node's `/etc/exports`):
+  * Add a line like this to `/etc/exports` (you can copy it from e.g. hpc-2's `/etc/exports`):
   ```
   /nfs-exports localhost(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-2.skoltech.ru(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw,fsid=0, ...
   ```
