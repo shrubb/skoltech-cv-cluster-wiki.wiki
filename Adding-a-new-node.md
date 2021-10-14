@@ -5,6 +5,7 @@ How we did it in August 2021:
   * On installing, pick "minimal installation" and disable proprietary drivers by unticking "install third-party software for graphics ...".
   * Make sure to install in UEFI mode. (1) Ideally, the Live USB should have been created in a UEFI system; (2) you should boot from USB via UEFI, not Legacy (to verify: open the terminal, the directory `/sys/firmware/efi` must exist); (3) choose "Something else" to partition disks manually, click "new partition table"; then allocate first 300 MB for "logical"/"EFI system partition", last 32 GB (or whatever is the size of your RAM) for "swap partition", and the rest in the middle for "primary"/"ext4"/"mount point /".
   * When asked for a username, **don't use** your name! Instead, create a temporary account (e.g. `tmp-admin`) and delete it when done.
+  * "Computer name" should be in line with other names of the cluster, for example "ws-07".
 * Install vital packages:
   * `sudo apt update && sudo apt upgrade`
   * `sudo apt install gcc htop lm-sensors ssh nfs-kernel-server nfs-common autofs libopenblas0`.
@@ -14,7 +15,13 @@ How we did it in August 2021:
   * Follow the instructions there, but at the last step install `cuda-11-2`. This will also install latest NVIDIA drivers. In case of package conflicts, run `sudo apt purge "nvidia-*" "libnvidia-*"`.
   * Edit `/etc/environment` and prepend `PATH` with `/usr/local/cuda-11.2/bin:` *(more info: "Post-installation Actions" [here](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html))*.
   * Remember that CUDA is nothing more than another library. In fact, there's really no need for a system-wide CUDA, any user can install any CUDA for themselves without sudo provided that it supports the current system-wide NVIDIA driver.
-* (TODO) Assign DNS name, for example `ws-07.skoltech.ru`.
+* Assign this node a DNS name, for example `ws-07.skoltech.ru`:
+  * Here, "ws-07" is the "Computer name" (aka hostname) that you chose during Ubuntu installation.
+  * Run `ip addr`.
+  * For the currently active Ethernet interface, there should be an IP address next to it (e.g. `inet 10.16.88.5/24 ...`). Write it down.
+  * There also should be a MAC address of that interface (e.g. `link/ether 10:c3:7b:47:4c:98 ...`). Write it down.
+  * Just in case, write down MAC addresses of all other Ethernet cards, if available.
+  * Fill an "IP reservation & VPN" request at the Skoltech Helpdesk. They will assign the new node a domain name of your choice (e.g. "ws-07.skoltech.ru"), and it will be available through VPN.
 * If the node has useful disk space to share over NFS (normally not the case), set up NFS server:
   * Add `NEED_IDMAPD=yes` to `/etc/default/nfs-common`.
   * If possible, allocate this space a separate partition. Make it auto-mount on startup.
