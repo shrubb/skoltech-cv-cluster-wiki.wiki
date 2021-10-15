@@ -8,7 +8,7 @@ How we did it in August 2021:
   * "Computer name" should be in line with other names of the cluster, for example "ws-07".
 * Install vital packages:
   * `sudo apt update && sudo apt upgrade`
-  * `sudo apt install gcc htop lm-sensors ssh nfs-kernel-server nfs-common autofs libopenblas0`.
+  * `sudo apt install ssh git gcc htop lm-sensors nfs-kernel-server nfs-common autofs libopenblas0`.
 * Make sure the node can reboot autonomously, without actions from user/GUI. That is, after `sudo reboot` over ssh, you should be able to ssh into it again soon.
 * Just in case, install CUDA 11.2 *(the version isn't essential, but it's good to have identical software across nodes)*:
   * Select "deb (network)" [here](https://developer.nvidia.com/cuda-downloads).
