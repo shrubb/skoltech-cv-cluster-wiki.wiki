@@ -1,7 +1,7 @@
 How we did it in August 2021:
 
 * Install Ubuntu 20.04:
-  * Disable Secure Boot.
+  * In BIOS setup, disable Secure Boot and any kind of "Fast boot".
   * On installing, pick "minimal installation" and disable proprietary drivers by unticking "install third-party software for graphics ...".
   * Make sure to install in UEFI mode. (1) Ideally, the Live USB should have been created in a UEFI system; (2) you should boot from USB via UEFI, not Legacy (to verify: open the terminal, the directory `/sys/firmware/efi` must exist); (3) choose "Something else" to partition disks manually, click "new partition table"; then allocate first 300 MB for "logical"/"EFI system partition", last 32 GB (or whatever is the size of your RAM) for "swap partition", and the rest in the middle for "primary"/"ext4"/"mount point /".
   * When asked for a username, **don't use** your name! Instead, create a temporary account (e.g. `tmp-admin`) and delete it when done.
@@ -57,5 +57,10 @@ How we did it in August 2021:
   * Add every admin (`grep -Po '^sudo.+:\K.*$' /etc/group` on any other node) to superusers on the new node (e.g. `sudo usermod -a -G sudo [username]`).
   * Log in with your usual username. **Set a password.** Check that sudo works.
   * Delete the temporary admin account (see above). Delete its home dir as well as `/home`.
+* Disable graphical display manager so that it doesn't use GPUs (more info [here](https://askubuntu.com/a/1046655)):
+  * Make sure no user is logged in via graphical session (`w`'s output mustn't include `gdm-x-session`).
+  * Prevent GDM from loading on reboot: `sudo systemctl set-default multi-user.target`
+  * Shut down GDM: `sudo service gdm stop`
+  * Should you need graphical interface, `sudo service gdm start` will hopefully work.
 * Set up SLURM (more info [here](https://slurm.schedmd.com/quickstart_admin.html)):
   * TODO
