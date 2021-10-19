@@ -38,6 +38,7 @@ How we did it in August 2021:
     /nfs-exports localhost(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-2.skoltech.ru(rw,fsid=0,nohide,insecure,no_subtree_check,async) hpc-3.skoltech.ru(rw,fsid=0, ...
     ```
     * For each directory in `/nfs-exports`, add a similar line to the above file, but without `fsid=0` option and with its path (e.g. `/nfs-exports/hdd`) in place of `/nfs-exports`.
+    * Let Linux reload `/etc/exports`: `sudo exportfs -a`.
     * `sudo /etc/init.d/nfs-kernel-server restart` (more info [here](https://help.ubuntu.com/community/NFSv4Howto))
     * On every other node:
       * Suppose that the new node is ws-07.skoltech.ru.
@@ -46,6 +47,7 @@ How we did it in August 2021:
       * Check if it worked: `ls /nfs/ws-07/hdd`.
 1. Set up NFS client *(more info [here](https://help.ubuntu.com/community/Autofs))*:
     * On every node: if `/etc/exports` has lines that describe sharing with our nodes, add ` ws-07.skoltech.ru(rw,nohide,insecure,no_subtree_check,async)` (or whatever is the DNS name or IP of the new node) to the end of each such line.
+    * Let Linux reload `/etc/exports`: `sudo exportfs -a`.
     * Add the line `/-      /etc/auto.nfs` to `/etc/auto.master`.
     * Copy `/etc/auto.nfs` from some other node.
     * `sudo service autofs restart`
