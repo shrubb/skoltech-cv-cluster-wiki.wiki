@@ -60,7 +60,8 @@ How we did it in August 2021:
       * `sudo adduser --gecos "" --home / --no-create-home --uid 1999 local-admin`
       * Set the standard password for `local-admin` (ask other admins for it).
     * Add every admin (`grep -Po '^sudo.+:\K.*$' /etc/group` on any other node), including `local-admin`, to superusers on the new node: `sudo usermod -a -G sudo [username]`.
-    * Log in with your usual username. **Set a password!** Check that sudo works: `sudo pwd`.
+    * **Set a password for your usual account!**
+    * Log in with your usual account. Check that sudo works: `sudo pwd`.
     * Delete the temporary admin account (`tmp-admin` from step 1 above). Delete its home dir as well as `/home`.
 1. Disable graphical display manager so that it doesn't use GPUs (more info [here](https://askubuntu.com/a/1046655)):
     * Make sure no user is logged in via graphical session (`w`'s output mustn't include `gdm-x-session`).
