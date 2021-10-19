@@ -18,4 +18,4 @@ sudo chmod 600 /nfs/hpc-2/ssd/j.smith/.ssh/authorized_keys
 
 7. **Important**: UIDs must match across nodes. So get the UID with `id -u j.smith` and remember it.
 8. On every other node repeat step 3 but with UID flag (`--uid [UID from step 7]`). For example, you can use ssh in a bash for loop.
-9. Add the `j.smith` directory to every volume in `/nfs/*` with ownership `j.smith:users` and permissions `755`. In our system, using `sudo` via NFS is disallowed, so this should require logging in to a node that hosts the respective volume.
+9. Add the `j.smith` directory to every volume in `/nfs/*` with ownership `j.smith:users` and permissions `755`. In our system, using `sudo` via NFS is disallowed, so this should require logging in to nodes that host the respective volumes.
