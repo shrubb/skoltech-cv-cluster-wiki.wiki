@@ -56,9 +56,12 @@ How we did it in August 2021:
     * **Important**: edit `/etc/adduser.conf` to have `DSHELL=/bin/bash`, `DHOME=/nfs/hpc-2/ssd`, and `USERGROUPS=no`.
     * On the new node, run `ls -l /nfs/hpc-2/ssd` to get the list of users (including yourself) with UIDs. Or something else, say `lastlog -t 1500` or `less /etc/passwd`.
     * Create accounts with `sudo adduser --disabled-password --gecos "" --uid [UID] [username]` *(more info: ["Adding a new user"](Adding-a-new-user))*.
-    * Add every admin (`grep -Po '^sudo.+:\K.*$' /etc/group` on any other node) to superusers on the new node (e.g. `sudo usermod -a -G sudo [username]`).
-    * Log in with your usual username. **Set a password.** Check that sudo works.
-    * Delete the temporary admin account (see above). Delete its home dir as well as `/home`.
+    * If hpc-2 fails, then you likely won't be able to login to ANY node because the node will hang forever trying to read home directory over nfs. For that, create a backup admin account `local-admin` with home in `/`:
+      * `sudo adduser --gecos "" --home / --no-create-home --uid 1999 local-admin`
+      * Set the standard password for `local-admin` (ask other admins for it).
+    * Add every admin (`grep -Po '^sudo.+:\K.*$' /etc/group` on any other node), including `local-admin`, to superusers on the new node: `sudo usermod -a -G sudo [username]`.
+    * Log in with your usual username. **Set a password!** Check that sudo works: `sudo pwd`.
+    * Delete the temporary admin account (`tmp-admin` from step 1 above). Delete its home dir as well as `/home`.
 1. Disable graphical display manager so that it doesn't use GPUs (more info [here](https://askubuntu.com/a/1046655)):
     * Make sure no user is logged in via graphical session (`w`'s output mustn't include `gdm-x-session`).
     * Prevent GDM from loading on reboot: `sudo systemctl set-default multi-user.target`
