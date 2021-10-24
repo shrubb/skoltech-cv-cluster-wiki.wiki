@@ -1,11 +1,10 @@
 * SLURM isn't set up yet.
-* ws-05 and ws-06 aren't set up yet. And they have ancient Ubuntu 14.
-* Use hpc-4 when compiling (against system libraries)! It has an older OS (Ubuntu 16), and thus older libraries, older glibc etc. Eventually, we should update hpc-4 to Ubuntu 20.
+* Either use hpc-4 when compiling (against system libraries) or don't use it for computing. It has an older OS (Ubuntu 16), and thus older libraries, older glibc etc. Eventually, we should update hpc-4 to Ubuntu 20.
 * hpc-2 has cooling issues. Loading just one GPU (#2) at ~200W brings it to 87C hot and the fan to 76%, other idling GPUs heat up to 65C. Loading GPU #2 and #3 gives 89C with fan at 86%.
 * Same for at least hpc-3, ws-02:
 ![](https://user-images.githubusercontent.com/9570420/132769747-19fe8747-cefb-45b9-8976-10db25c77978.png)
 ![](https://user-images.githubusercontent.com/9570420/137482757-f4bd84ea-4ab7-4a29-93b0-3c5070640cc6.png)
-* If hpc-2 (hosts home directories) fails, nobody can login to any node, sometimes even with physical access (!!!).
+* If hpc-2 fails, nobody can login to any node, sometimes even with physical access (!!!). This is because nodes try to read `~/.bashrc` and `~/.ssh` on login. For that, we have `local-admin` accounts on every node, with home in `/`.
 * ws-01 originally had 1 small HDD and 3 large HDDs. With any of the large ones, the machine stuck on boot (wouldn't even let into BIOS setup), so I (Egor B) had to remove all three. Maybe the trouble comes from RAID settings. Possible solution: update the BIOS.
 * Docker isn't set up yet. Old containers are backed up at `/nfs/hpc-2/hdd/hpc2_ssd_temporary_backup/var/lib/docker/`.
 * Home directories that are now in `/nfs/hpc-2/ssd/` were backed up at `/nfs/hpc-2/hdd/hpc2_ssd_temporary_backup/home/`, and that backup should be removed mid-2022.
