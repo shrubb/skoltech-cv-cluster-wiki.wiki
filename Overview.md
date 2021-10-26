@@ -19,12 +19,12 @@ Where GPUs overheat, **be careful**. Stop using a GPU if its
 
 # Shared Storage
 
-The network path for every volume is `/nfs/[hostname]/[local path]`.
+The local path for every volume is the same as network path but with `/media` in place of `/nfs`.
 
-| Hostname | Local path | Network path  | Drive type | Size    | [RAID level](https://en.wikipedia.org/wiki/Standard_RAID_levels) | Notes |
-| -------- | ---------- | ------------- | ---------- | -------:| ---------------------------------------------------------------- | ----- |
-| hpc-2    | /ssd       | /nfs/leopold  | SSD        |  321 GB |        |  |
-| hpc-2    | /hdd       | /nfs/vasiliy  | HDD        | 3637 GB |        |  |
-| hpc-3    | /hdd       | /nfs/garfield | HDD        | 3667 GB |        |  |
-| hpc-4    | /hdd-raid  | /nfs/tom      | HDD        | 1834 GB | RAID 1 |  |
-| ws-04    | /hdd-raid1 | /nfs/home     | HDD        | 1833 GB | RAID 1 | Home directories |
+| Hostname | Network path  | Drive type | Size    | [RAID level](https://en.wikipedia.org/wiki/Standard_RAID_levels) | Notes |
+| -------- | ------------- | ---------- | -------:| ---------------------------------------------------------------- | ----- |
+| hpc-2    | /nfs/leopold  | SSD        |  321 GB |        | Down |
+| hpc-2    | /nfs/vasiliy  | HDD        | 3637 GB |        | Down |
+| hpc-3    | /nfs/garfield | HDD        | 3667 GB |        |  |
+| hpc-4    | /nfs/tom      | HDD        | 1834 GB | RAID 1 |  |
+| ws-04    | /nfs/home     | HDD        | 1833 GB | RAID 1 | Home directories |
