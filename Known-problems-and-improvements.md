@@ -1,4 +1,4 @@
-* ws-05 and ws-06 overheat ("Xid 79 ... GPU has fallen off the bus") and also possibly lack power
+* ws-02, ws-03, ws-05 and ws-06 overheat (from ws-05: "Xid 79 ... GPU has fallen off the bus") and also possibly lack power
 ![](https://user-images.githubusercontent.com/9570420/138733895-055ccb5d-6974-4e68-a377-788780f10c26.png)
 * SLURM isn't set up yet.
 * Either use hpc-4 when compiling (against system libraries) or don't use it for computing. It has an older OS (Ubuntu 16), and thus older libraries, older glibc etc. Eventually, we should update hpc-4 to Ubuntu 20.
