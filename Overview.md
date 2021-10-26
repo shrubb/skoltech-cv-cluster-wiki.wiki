@@ -1,1 +1,25 @@
-The page is under construction
+# Computing Power
+
+| Hostname | IP          | GPUs                | Logical CPU cores | RAM   | Notes |
+| -------- | ----------- | ------------------- | ----------------- | ----- | ----- |
+| hpc-2    | 10.16.88.5  | 4 x Titan X Maxwell | 12                | 32 GB | **GPUs OVERHEAT**, use extremely carefully! |
+| hpc-3    | 10.16.88.12 | 4 x Titan X Maxwell | 12                | 32 GB | **GPU №2 OVERHEATS**, use extremely carefully! |
+| hpc-4    | 10.16.88.15 | 4 x Titan X Maxwell | 40                | 64 GB | |
+| ws-01    | 10.16.88.16 | 2 x Titan X Maxwell | 16                | 64 GB | |
+| ws-02    | 10.16.88.4  | 2 x GTX 1080 Ti     | 8                 | 32 GB | **GPUs OVERHEAT**, don't use! |
+| ws-03    | 10.16.88.1  | 2 x GTX 1080 Ti     | 8                 | 32 GB | **GPUs OVERHEAT**, don't use! |
+| ws-04    | 10.16.88.14 | 2 x GTX 1080 Ti     | 8                 | 32 GB | |
+| ws-05    | 10.16.88.13 | 2 x GTX 1080 Ti     | 8                 | 32 GB | **GPUs OVERHEAT**, don't use! |
+| ws-06    | 10.16.88.7  | 2 x GTX 1080 Ti     | 8                 | 32 GB | **GPUs OVERHEAT**, don't use! |
+
+# Shared Storage
+
+The network path for every volume is `/nfs/[hostname]/[local path]`.
+
+| Hostname | Local path | Drive type | Size    | [RAID level](https://en.wikipedia.org/wiki/Standard_RAID_levels) | Notes |
+| -------- | ---------- | ---------- | -------:| ---------------------------------------------------------------- | ----- |
+| hpc-2    | /ssd       | SSD        |  321 GB |        | Home folders only, no important files |
+| hpc-2    | /hdd       | HDD        | 3637 GB |        |  |
+| hpc-3    | /hdd       | HDD        | 3667 GB |        |  |
+| hpc-4    | /hdd-raid  | HDD        | 1834 GB | RAID 1 |  |
+| ws-04    | /hdd-raid1 | HDD        | 1833 GB | RAID 1 |  |
