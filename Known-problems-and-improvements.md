@@ -2,6 +2,7 @@
 ![](https://user-images.githubusercontent.com/9570420/138733895-055ccb5d-6974-4e68-a377-788780f10c26.png)
 ![](https://user-images.githubusercontent.com/9570420/132769747-19fe8747-cefb-45b9-8976-10db25c77978.png)
 ![](https://user-images.githubusercontent.com/9570420/137482757-f4bd84ea-4ab7-4a29-93b0-3c5070640cc6.png)
+
 hpc-2: loading just one GPU (#2) at ~200W brings it to 87C hot and the fan to 76%, other idling GPUs heat up to 65C. Loading GPU #2 and #3 gives 89C with fan at 86%.
 * SLURM isn't set up yet.
 * Either use hpc-4 when compiling (against system libraries) or don't use it for computing. It has an older OS (Ubuntu 16), and thus older libraries, older glibc etc. Eventually, we should update hpc-4 to Ubuntu 20.
