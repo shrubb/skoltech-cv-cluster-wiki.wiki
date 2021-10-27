@@ -51,12 +51,12 @@ How we did it in August 2021:
     * Add the line `/-      /etc/auto.nfs` to `/etc/auto.master`.
     * Copy `/etc/auto.nfs` from some other node.
     * `sudo service autofs restart`
-    * Check if it worked: `ls /nfs/hpc-2/ssd`.
+    * Check if it worked: `ls /nfs/home`.
 1. Create user accounts:
-    * **Important**: edit `/etc/adduser.conf` to have `DSHELL=/bin/bash`, `DHOME=/nfs/hpc-2/ssd`, and `USERGROUPS=no`.
-    * On the new node, run `ls -l /nfs/hpc-2/ssd` to get the list of users (including yourself) with UIDs. Or something else, say `lastlog -t 1500` or `less /etc/passwd`.
+    * **Important**: edit `/etc/adduser.conf` to have `DSHELL=/bin/bash`, `DHOME=/nfs/home`, and `USERGROUPS=no`.
+    * On the new node, run `ls -l /nfs/home` to get the list of users (including yourself) with UIDs. Or something else, say `lastlog -t 1500` or `less /etc/passwd`.
     * Create accounts with `sudo adduser --disabled-password --gecos "" --uid [UID] [username]` *(more info: ["Adding a new user"](Adding-a-new-user))*.
-    * If hpc-2 fails, then you likely won't be able to login to ANY node because the node will hang forever trying to read home directory over nfs. For that, create a backup admin account `local-admin` with home in `/`:
+    * If ws-04 fails, then you likely won't be able to login to ANY node because the node will hang forever trying to read home directory over nfs. For that, create a backup admin account `local-admin` with home in `/`:
       * `sudo adduser --gecos "" --home / --no-create-home --uid 1999 local-admin`
       * Set the standard password for `local-admin` (ask other admins for it).
     * Add every admin (`grep -Po '^sudo.+:\K.*$' /etc/group` on any other node), including `local-admin`, to superusers on the new node: `sudo usermod -a -G sudo [username]`.
