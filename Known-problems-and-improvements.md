@@ -5,6 +5,9 @@
 
 hpc-2: loading just one GPU (#2) at ~200W brings it to 87C hot and the fan to 76%, other idling GPUs heat up to 65C. Loading GPU #2 and #3 gives 89C with fan at 86%.
 * One GTX 1080 Ti in ws-06 has its fans stuck. Removed it (Egor B). Needs to be repaired at a shop.
+* hpc-2 occasionally freezes with kernel panic (see picture below). Most likely, the SSD fails. Reseat the SSD cable, [reinstall Linux](Adding-a-new-node) with proper partitioning. If the problem persists, replace the SSD or install Linux on the HDD.
+![](https://user-images.githubusercontent.com/9570420/139277310-8e8f8ceb-93b5-47b7-aed0-c185f580bd7c.png)
+
 * SLURM isn't set up yet.
 * Either use hpc-4 when compiling (against system libraries) or don't use it for computing. It has an older OS (Ubuntu 16), and thus older libraries, older glibc etc. Eventually, we should update hpc-4 to Ubuntu 20.
 * If ws-04 fails, nobody can login to any node, sometimes even with physical access (!!!). This is because nodes try to read `~/.bashrc` and `~/.ssh` on login. For that, we have `local-admin` accounts on every node, with home in `/`.
