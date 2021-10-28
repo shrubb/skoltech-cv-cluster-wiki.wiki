@@ -21,12 +21,12 @@ Where GPUs overheat, **be careful**. Stop using a GPU if its
 
 Local path for every volume is same as network path but with `/media` in place of `/nfs`.
 
-Admins: it's a security policy that sudo doesn't work in `/nfs`. Use `/media` instead.
-
 | Hostname | Network path  | Drive type | Size    | [RAID level](https://en.wikipedia.org/wiki/Standard_RAID_levels) | Notes |
 | -------- | ------------- | ---------- | -------:| ---------------------------------------------------------------- | ----- |
-| hpc-2    | /nfs/leopold  | SSD        |  321 GB |        | Can fail, avoid using |
-| hpc-2    | /nfs/vasiliy  | HDD        | 3637 GB |        | Can fail, avoid using |
+| hpc-2    | /nfs/leopold  | SSD        |  321 GB |        | Can fail, avoid for now |
+| hpc-2    | /nfs/vasiliy  | HDD        | 3637 GB |        | Can fail, avoid for now |
 | hpc-3    | /nfs/garfield | HDD        | 3667 GB |        |  |
 | hpc-4    | /nfs/tom      | HDD        | 1834 GB | RAID 1 |  |
 | ws-04    | /nfs/home     | HDD        | 1833 GB | RAID 1 | Home directories |
+
+Admins: it's a security policy that sudo doesn't work in `/nfs`. Use `/media` instead.
