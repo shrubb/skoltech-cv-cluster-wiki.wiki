@@ -21,6 +21,8 @@ Where GPUs overheat, **be careful**. Stop using a GPU if its
 
 Local path for every volume is same as network path but with `/media` in place of `/nfs`.
 
+Admins: it's a security policy that sudo doesn't work in `/nfs`. Use `/media` instead.
+
 | Hostname | Network path  | Drive type | Size    | [RAID level](https://en.wikipedia.org/wiki/Standard_RAID_levels) | Notes |
 | -------- | ------------- | ---------- | -------:| ---------------------------------------------------------------- | ----- |
 | hpc-2    | /nfs/leopold  | SSD        |  321 GB |        | Can fail, avoid using |
