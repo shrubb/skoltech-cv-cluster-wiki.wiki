@@ -23,10 +23,11 @@ Local path for every volume is same as network path but with `/media` in place o
 
 | Hostname | Network path  | Drive type | Size    | [RAID level](https://en.wikipedia.org/wiki/Standard_RAID_levels) | Notes |
 | -------- | ------------- | ---------- | -------:| ---------------------------------------------------------------- | ----- |
-| hpc-2    | /nfs/leopold  | SSD        |  321 GB |        | Can fail, avoid for now |
-| hpc-2    | /nfs/vasiliy  | HDD        | 3637 GB |        | Can fail, avoid for now |
 | hpc-3    | /nfs/garfield | HDD        | 3667 GB |        |  |
 | hpc-4    | /nfs/tom      | HDD        | 1834 GB | RAID 1 |  |
 | ws-04    | /nfs/home     | HDD        | 1833 GB | RAID 1 | Home directories |
+| hpc-2    | /nfs/leopold  | SSD        |  321 GB |        | Can fail, back up & avoid for now |
+| hpc-2    | /nfs/vasiliy  | HDD        | 3637 GB |        | Can fail, back up & avoid for now |
+| ws-01    | —             | HDD        | 3000 GB | RAID 3 | Down, [details here](Known-problems-and-improvements) |
 
 Admins: it's a security policy that sudo doesn't work in `/nfs`. Use `/media` instead.
