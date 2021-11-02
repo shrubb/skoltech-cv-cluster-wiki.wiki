@@ -1,19 +1,29 @@
 1. Ask the user to send you their public key (for example, `id_ed25519.pub` or `id_rsa.pub` or a piece of text similar to `ssh-rsa AAAAB3NzaC1yc2EA...`). The concept of keys is explained e.g. [here](http://blakesmith.me/2010/02/08/understanding-public-key-private-key-concepts.html), the manual for the user is [here](https://docs.rightscale.com/faq/How_Do_I_Generate_My_Own_SSH_Key_Pair.html).
 > By default, users won't be able to log in with passwords, only with key files.
 
-2. Log in to `ws-04`.
-3. Add an account to ws-04 with `sudo adduser --disabled-password --gecos "John Smith" j.smith`.
-> The username **must** allow to easily identify the full name. Normally, we use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
+2. Log in to `ws-04` (or whatever node hosts home folders). Add an account to ws-04 with
+```bash
+NEW_USER_NAME=j.smith # !!! change this!
+sudo adduser --disabled-password --no-create-home --gecos "John Smith" $NEW_USER_NAME`
+```
+> The username **must** allow to easily identify the full name. Use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
 
 > Please avoid `useradd`.
 
-4. `sudo mkdir /nfs/home/j.smith/.ssh`
-5. Copy their public key to `/nfs/home/j.smith/.ssh/authorized_keys` (more info [here](https://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/)).
+3. Create the home directory:
+```bash
+cd /media/home
+sudo cp -r /etc/skel $NEW_USER_NAME
+sudo chown ${NEW_USER_NAME}:users $NEW_USER_NAME
+```
+
+4. `sudo mkdir /nfs/home/$NEW_USER_NAME/.ssh`
+5. Copy their public key to `/nfs/home/$NEW_USER_NAME/.ssh/authorized_keys` (more info [here](https://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/)).
 6. Restore permissions:
 ```bash
-sudo chown -R j.smith /nfs/home/j.smith/.ssh
-sudo chmod 700 /nfs/home/j.smith/.ssh
-sudo chmod 600 /nfs/home/j.smith/.ssh/authorized_keys
+sudo chown -R j.smith /nfs/home/$NEW_USER_NAME/.ssh
+sudo chmod 700 /nfs/home/$NEW_USER_NAME/.ssh
+sudo chmod 600 /nfs/home/$NEW_USER_NAME/.ssh/authorized_keys
 ```
 
 7. **Important**: UIDs must match across nodes. So get the UID with `id -u j.smith` and remember it.
