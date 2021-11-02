@@ -53,7 +53,7 @@ How we did it in August 2021:
     * `sudo service autofs restart`
     * Check if it worked: `ls /nfs/home`.
 1. Create user accounts:
-    * **Important**: edit `/etc/adduser.conf` to have `DSHELL=/bin/bash`, `DHOME=/nfs/home`, and `USERGROUPS=no`.
+    * **Important**: edit `/etc/adduser.conf` to have `DSHELL=/bin/bash`, `DHOME=/nfs/home`, `USERGROUPS=no` and `NAME_REGEX="^[a-z]\.[a-z][-a-z0-9]+$"`.
     * On the new node, run `ls -l /nfs/home` to get the list of users (including yourself) with UIDs. Or something else, say `lastlog -t 1500` or `less /etc/passwd`.
     * Create accounts with `sudo adduser --disabled-password --gecos "" --uid [UID] [username]` *(more info: ["Adding a new user"](Adding-a-new-user))*.
     * If ws-04 fails, then you likely won't be able to login to ANY node because the node will hang forever trying to read home directory over nfs. For that, create a backup admin account `local-admin` with home in `/`:
