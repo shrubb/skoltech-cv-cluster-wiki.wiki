@@ -14,7 +14,7 @@ sudo adduser --disabled-password --no-create-home --gecos "John Smith" $NEW_USER
 ```bash
 cd /media/home
 sudo cp -r /etc/skel $NEW_USER_NAME
-sudo chown ${NEW_USER_NAME}:users $NEW_USER_NAME
+sudo chown -R ${NEW_USER_NAME}:users $NEW_USER_NAME
 ```
 
 4. `sudo mkdir /media/home/$NEW_USER_NAME/.ssh`
