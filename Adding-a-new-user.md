@@ -4,7 +4,7 @@
 2. Log in to `ws-04` (or whatever node hosts home folders). Add an account to ws-04 with
 ```bash
 NEW_USER_NAME=j.smith # !!! change this
-sudo adduser --disabled-password --no-create-home --gecos "John Smith" $NEW_USER_NAME`
+sudo adduser --disabled-password --no-create-home --gecos "John Smith" $NEW_USER_NAME
 ```
 > The username **must** allow to easily identify the full name. Use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
 
