@@ -3,7 +3,7 @@
 
 2. Log in to `ws-04`.
 3. Add an account to ws-04 with `sudo adduser --disabled-password --gecos "John Smith" j.smith`.
-> The username must allow to easily identify the full name. Normally, we use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
+> The username **must** allow to easily identify the full name. Normally, we use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
 
 > Please avoid `useradd`.
 
