@@ -2,7 +2,7 @@
 > By default, users won't be able to log in with passwords, only with key files.
 
 2. Log in to `ws-04`.
-3. Add an account to hpc-2 with `sudo adduser --disabled-password --gecos "John Smith" j.smith`.
+3. Add an account to ws-04 with `sudo adduser --disabled-password --gecos "John Smith" j.smith`.
 > The username must allow to easily identify the full name. Normally, we use `n.surname` for Name Surname; for example, `j.smith` for John Smith.
 
 > Please avoid `useradd`.
