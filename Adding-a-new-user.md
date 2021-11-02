@@ -17,13 +17,13 @@ sudo cp -r /etc/skel $NEW_USER_NAME
 sudo chown ${NEW_USER_NAME}:users $NEW_USER_NAME
 ```
 
-4. `sudo mkdir /nfs/home/$NEW_USER_NAME/.ssh`
-5. Copy their public key to `/nfs/home/$NEW_USER_NAME/.ssh/authorized_keys` (more info [here](https://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/)).
+4. `sudo mkdir /media/home/$NEW_USER_NAME/.ssh`
+5. Copy their public key to `/media/home/$NEW_USER_NAME/.ssh/authorized_keys` (more info [here](https://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/)).
 6. Restore permissions:
 ```bash
-sudo chown -R j.smith /nfs/home/$NEW_USER_NAME/.ssh
-sudo chmod 700 /nfs/home/$NEW_USER_NAME/.ssh
-sudo chmod 600 /nfs/home/$NEW_USER_NAME/.ssh/authorized_keys
+sudo chown -R j.smith /media/home/$NEW_USER_NAME/.ssh
+sudo chmod 700 /media/home/$NEW_USER_NAME/.ssh
+sudo chmod 600 /media/home/$NEW_USER_NAME/.ssh/authorized_keys
 ```
 
 7. **Important**: UIDs must match across nodes. So get the UID with `id -u j.smith` and remember it.
