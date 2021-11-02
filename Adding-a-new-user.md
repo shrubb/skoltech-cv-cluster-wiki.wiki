@@ -21,11 +21,11 @@ sudo chown ${NEW_USER_NAME}:users $NEW_USER_NAME
 5. Copy their public key to `/media/home/$NEW_USER_NAME/.ssh/authorized_keys` (more info [here](https://www.cyberciti.biz/faq/how-to-set-up-ssh-keys-on-linux-unix/)).
 6. Restore permissions:
 ```bash
-sudo chown -R j.smith /media/home/$NEW_USER_NAME/.ssh
+sudo chown -R $NEW_USER_NAME /media/home/$NEW_USER_NAME/.ssh
 sudo chmod 700 /media/home/$NEW_USER_NAME/.ssh
 sudo chmod 600 /media/home/$NEW_USER_NAME/.ssh/authorized_keys
 ```
 
-7. **Important**: UIDs must match across nodes. So get the UID with `id -u j.smith` and remember it.
+7. **Important**: UIDs must match across nodes. So get the UID with `id -u $NEW_USER_NAME` and remember it.
 8. On every other node repeat step 3 but with UID flag (`--uid [UID from step 7]`). For example, you can use ssh in a bash for loop.
 9. Add the `j.smith` directory to every volume in `/nfs/*` with ownership `j.smith:users` and permissions `755`. In our system, using `sudo` via NFS is disallowed, so this should require logging in to nodes that host the respective volumes.
