@@ -6,9 +6,9 @@ How we did it in August 2021:
     * Make sure to install in UEFI mode. (1) Ideally, the Live USB should have been created in a UEFI system; (2) you should boot from USB via UEFI, not Legacy (to verify: open the terminal, the directory `/sys/firmware/efi` must exist); (3) choose "Something else" to partition disks manually, click "new partition table"; then allocate first 300 MB for "logical"/"EFI system partition", last 32 GB (or whatever is the size of your RAM) for "swap partition", and the rest in the middle for "primary"/"ext4"/"mount point /".
     * When asked for a username, **don't use** your name! Instead, create a temporary account (e.g. `tmp-admin`) and delete it when done.
     * "Computer name" should be in line with other names of the cluster, for example "ws-07".
-1. Install vital packages:
+1. Install vital & common packages:
     * `sudo apt update && sudo apt upgrade`
-    * `sudo apt install ssh git gcc htop lm-sensors nfs-kernel-server nfs-common autofs libopenblas0`.
+    * `sudo apt install ssh git gcc htop lm-sensors nfs-kernel-server nfs-common autofs libopenblas0 ffmpeg imagemagick`.
 1. Make sure the node can reboot autonomously, without actions from user/GUI. That is, after `sudo reboot` over ssh, you should be able to ssh into it again soon.
 1. Just in case, install CUDA 11.2 *(the version isn't essential, but it's good to have identical software across nodes)*:
     * Select "deb (network)" [here](https://developer.nvidia.com/cuda-downloads).
