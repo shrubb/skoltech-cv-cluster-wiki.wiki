@@ -16,11 +16,11 @@ How we did it in August 2021:
     * Edit `/etc/environment` and prepend `PATH` with `/usr/local/cuda-11.2/bin:` *(more info: "Post-installation Actions" [here](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html))*.
     * Remember that CUDA is nothing more than another library. In fact, there's really no need for a system-wide CUDA, any user can install any CUDA for themselves without sudo provided that it supports the current system-wide NVIDIA driver.
     * Prevent Ubuntu from automatically updating the NVIDIA driver: edit `/etc/apt/apt.conf.d/50unattended-upgrades` and add these two lines to the `Unattended-Upgrade::Package-Blacklist` section:
-```
-Unattended-Upgrade::Package-Blacklist {
-    "(lib)?nvidia-";
-    "xserver-xorg-video-nvidia";
-```
+    ```
+    Unattended-Upgrade::Package-Blacklist {
+        "(lib)?nvidia-";
+        "xserver-xorg-video-nvidia";
+    ```
 1. Assign this node a DNS name, for example `ws-07.skoltech.ru`:
     * Here, "ws-07" is the "Computer name" (aka hostname) that you chose during Ubuntu installation.
     * Run `ip addr`.
