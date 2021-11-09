@@ -13,7 +13,7 @@ Where GPUs overheat, **be careful**. Stop using a GPU if its
 | ws-01    | 10.16.88.16 | 2 x Titan X Maxwell | 16                | 64 GB | |
 | ws-02    | 10.16.88.4  | 2 x GTX 1080 Ti     | 8                 | 32 GB | **GPUs OVERHEAT**, don't use! |
 | ws-03    | 10.16.88.1  | 2 x GTX 1080 Ti     | 8                 | 32 GB | **GPUs OVERHEAT**, don't use! |
-| ws-04    | 10.16.88.14 | 2 x GTX 1080 Ti     | 8                 | 32 GB | GPU №0 overheats |
+| ws-04    | 10.16.88.14 | 2 x GTX 1080 Ti     | 8                 | 32 GB | GPU №1 overheats |
 | ws-05    | 10.16.88.13 | 2 x GTX 1080 Ti     | 8                 | 32 GB | **GPUs OVERHEAT**, don't use! |
 | ws-06    | 10.16.88.7  | 1 x GTX 1080 Ti     | 8                 | 32 GB | |
 
