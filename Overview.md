@@ -9,12 +9,12 @@ In "Notes", GPUs are numbered from 0.
 
 | Hostname | IP          | GPUs                | Logical CPU cores | RAM   | Notes |
 | -------- | ----------- | ------------------- | ----------------- | ----- | ----- |
-| hpc-2    | 10.16.88.5  | 4 x Titan X Maxwell | 12                | 32 GB | Disk fails. **GPUs OVERHEAT** |
-| hpc-3    | 10.16.88.12 | 4 x Titan X Maxwell | 12                | 32 GB | **GPU №2 OVERHEATS** |
+| hpc-2    | 10.16.88.5  | 4 x Titan X Maxwell | 12                | 32 GB | Down after power cut. Disk fails. **GPUs OVERHEAT** |
+| hpc-3    | 10.16.88.12 | 4 x Titan X Maxwell | 12                | 32 GB | Down after power cut. **GPU №2 OVERHEATS** |
 | hpc-4    | 10.16.88.15 | 4 x Titan X Maxwell | 40                | 64 GB | |
 | ws-01    | 10.16.88.16 | 2 x Titan X Maxwell | 16                | 64 GB | |
 | ws-02    | 10.16.88.4  | 2 x GTX 1080 Ti     | 8                 | 32 GB | **OVERHEATS**, use GPU №1 |
-| ws-03    | 10.16.88.1  | 2 x GTX 1080 Ti     | 8                 | 32 GB | **OVERHEATS**, use ONE GPU |
+| ws-03    | 10.16.88.1  | 2 x GTX 1080 Ti     | 8                 | 32 GB | Down after power cut. **OVERHEATS**, use ONE GPU |
 | ws-04    | 10.16.88.14 | 2 x GTX 1080 Ti     | 8                 | 32 GB | **OVERHEATS**, use ONE GPU |
 | ws-05    | 10.16.88.13 | 2 x GTX 1080 Ti     | 8                 | 32 GB | **OVERHEATS**, use GPU №1 |
 | ws-06    | 10.16.88.7  | 1 x GTX 1080 Ti     | 8                 | 32 GB | |
