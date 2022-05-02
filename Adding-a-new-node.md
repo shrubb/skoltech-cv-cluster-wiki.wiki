@@ -76,6 +76,7 @@ How we did it in August 2021:
     * Shut down GDM: `sudo service gdm stop`
     * Should you need graphical interface, `sudo service gdm start` will hopefully work.
 1. Set up Docker (more info [here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)):
+    * Install:
     ```bash
     curl https://get.docker.com | sh && sudo systemctl --now enable docker
     distribution=$(. /etc/os-release;echo $ID$VERSION_ID) \
@@ -87,5 +88,6 @@ How we did it in August 2021:
     sudo apt-get install -y nvidia-docker2
     sudo systemctl restart docker
     ```
+    * Set up a local registry: TODO
 1. Set up SLURM (more info [here](https://slurm.schedmd.com/quickstart_admin.html)):
     * TODO
