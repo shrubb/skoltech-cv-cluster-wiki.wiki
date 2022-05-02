@@ -9,6 +9,15 @@ hpc-2: loading just one GPU (#2) at ~200W brings it to 87C hot and the fan to 76
 * hpc-2 occasionally freezes with kernel panic (see picture below). Most likely, the SSD fails. Reseat the SSD cable, [reinstall Linux](Adding-a-new-node) with proper partitioning. If the problem persists, replace the SSD or install Linux on the HDD.
 ![](https://user-images.githubusercontent.com/9570420/139277310-8e8f8ceb-93b5-47b7-aed0-c185f580bd7c.png)
 
+* Need to be run on hpc-3, hpc-2 (to account for [the 2022 CUDA repo key rotation](https://developer.nvidia.com/blog/updating-the-cuda-linux-gpg-repository-key/)):
+    ```
+    sudo apt-key del 7fa2af80
+    wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/cuda-keyring_1.0-1_all.deb
+    sudo dpkg -i cuda-keyring_1.0-1_all.deb
+
+    sudo vi /etc/apt/sources.list # and remove last lines with CUDA repos
+    sudo apt update
+    ```
 * SLURM isn't set up yet.
 * Either use hpc-4 when compiling (against system libraries) or don't use it for computing. It has an older OS (Ubuntu 16), and thus older libraries, older glibc etc. Eventually, we should update hpc-4 to Ubuntu 20.
 * If ws-04 fails, nobody can login to any node, sometimes even with physical access (!!!). This is because nodes try to read `~/.bashrc` and `~/.ssh` on login. For that, we have `local-admin` accounts on every node, with home in `/`.
