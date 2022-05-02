@@ -1,3 +1,4 @@
+* ws-05: GPU #1 is down ("Unable to determine the device handle for GPU 0000:02:00.0: Unknown Error")
 * hpc-2, hpc-3, ws-02, ws-03, ws-05 and ws-06 overheat (from ws-05: "Xid 79 ... GPU has fallen off the bus").
 ![](https://user-images.githubusercontent.com/9570420/138733895-055ccb5d-6974-4e68-a377-788780f10c26.png)
 ![](https://user-images.githubusercontent.com/9570420/132769747-19fe8747-cefb-45b9-8976-10db25c77978.png)
