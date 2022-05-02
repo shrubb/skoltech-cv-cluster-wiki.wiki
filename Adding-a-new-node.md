@@ -88,7 +88,7 @@ How we did it in August 2021:
     sudo apt-get install -y nvidia-docker2
     sudo systemctl restart docker
     ```
-    * Enable non-root usage: TODO
+    * Enable safe+secure non-root usage: TODO
     * Set up a local registry: TODO
 1. Set up SLURM (more info [here](https://slurm.schedmd.com/quickstart_admin.html)):
     * TODO
