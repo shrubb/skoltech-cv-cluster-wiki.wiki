@@ -8,7 +8,7 @@ How we did it in August 2021:
     * "Computer name" should be in line with other names of the cluster, for example "ws-07".
 1. Install vital & common packages:
     * `sudo apt update && sudo apt upgrade`
-    * `sudo apt install ssh git gcc htop lm-sensors nfs-kernel-server nfs-common autofs libopenblas0 ffmpeg imagemagick`.
+    * `sudo apt install ssh git gcc htop lm-sensors nfs-kernel-server nfs-common autofs libopenblas0 ffmpeg imagemagick curl`.
 1. Make sure the node can reboot autonomously, without actions from user/GUI. That is, after `sudo reboot` over ssh, you should be able to ssh into it again soon.
     * In particular, untick everything like "Wait for F1 on error" in BIOS.
 1. Just in case, install CUDA 11.2 *(the version isn't essential, but it's good to have identical software across nodes)*:
@@ -35,7 +35,7 @@ How we did it in August 2021:
     * `sudo mkdir /nfs-exports`. Our shared volumes/folders will be accessible from here.
     * Let them bind there at startup. Add lines like `/path/to/hdd /nfs-exports/hdd none rbind 0 0` to `/etc/fstab`.
     * Let Linux reload `/etc/fstab`:
-    ```
+    ```bash
     sudo systemctl daemon-reload
     sudo systemctl restart local-fs.target
     ```
@@ -75,5 +75,17 @@ How we did it in August 2021:
     * Prevent GDM from loading on reboot: `sudo systemctl set-default multi-user.target`
     * Shut down GDM: `sudo service gdm stop`
     * Should you need graphical interface, `sudo service gdm start` will hopefully work.
+1. Set up Docker (more info [here](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)):
+    ```bash
+    curl https://get.docker.com | sh && sudo systemctl --now enable docker
+    distribution=$(. /etc/os-release;echo $ID$VERSION_ID) \
+      && curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+      && curl -s -L https://nvidia.github.io/libnvidia-container/$distribution/libnvidia-container.list | \
+            sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+            sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+    sudo apt-get update
+    sudo apt-get install -y nvidia-docker2
+    sudo systemctl restart docker
+    ```
 1. Set up SLURM (more info [here](https://slurm.schedmd.com/quickstart_admin.html)):
     * TODO
