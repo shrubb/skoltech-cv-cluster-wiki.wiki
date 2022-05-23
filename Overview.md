@@ -16,7 +16,7 @@ In "Notes", GPUs are numbered from 0.
 | ws-02    | 10.16.88.4  | 2 x GTX 1080 Ti     | 8                 | 32 GB | **OVERHEATS**, use GPU №1 |
 | ws-03    | 10.16.88.1  | 2 x GTX 1080 Ti     | 8                 | 32 GB | Down after power cut. **OVERHEATS**, use ONE GPU |
 | ws-04    | 10.16.88.14 | 2 x GTX 1080 Ti     | 8                 | 32 GB | **OVERHEATS**, use ONE GPU |
-| ws-05    | 10.16.88.13 | 2 x GTX 1080 Ti     | 8                 | 32 GB | **OVERHEATS**, use GPU №1 |
+| ws-05    | 10.16.88.13 | 2 x GTX 1080 Ti     | 8                 | 32 GB | **OVERHEATS**, use GPU №0 |
 | ws-06    | 10.16.88.7  | 1 x GTX 1080 Ti     | 8                 | 32 GB | |
 
 # Shared Storage
