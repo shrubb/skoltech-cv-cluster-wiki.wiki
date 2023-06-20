@@ -1,4 +1,7 @@
-This wiki is a manual for the computing resources (aka cluster) of the [Skoltech Computer Vision Group](http://sites.skoltech.ru/compvision/).
+$\textcolor{red}{\textsf{The cluster has been shut down due to the closure of the CV Group.}}$ This wiki will be kept for historical purposes.
+_____________
+
+This wiki is the manual for the computing resources (aka cluster) of the [Skoltech Computer Vision Group](http://sites.skoltech.ru/compvision/).
 
 ### For users
 
